@@ -17,12 +17,11 @@ $points = array_map(function (array $c): array {
 
 $title = 'خريطة الحملات';
 $page = 'map';
+$styles = ['vendor/leaflet/leaflet.css'];
 $scripts = ['vendor/leaflet/leaflet.js', 'js/map.js'];
 require __DIR__ . '/includes/header.php';
 page_head('خريطة الحملات', 'اضغط على أي علامة لترى تفاصيل الحملة وتسجّل فيها.', 'map.jpg');
 ?>
-<link rel="stylesheet" href="<?= asset('vendor/leaflet/leaflet.css') ?>">
-
 <section class="wrap section map-layout">
     <div class="map map-big" data-map="all" data-points="<?= e(json_encode($points, JSON_UNESCAPED_UNICODE)) ?>" aria-label="خريطة العراق وعليها مواقع الحملات"></div>
 

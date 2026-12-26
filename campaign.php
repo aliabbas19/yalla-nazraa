@@ -16,11 +16,10 @@ $volunteers = rows(
 
 $title = $campaign['title'];
 $page = 'campaigns';
+$styles = ['vendor/leaflet/leaflet.css'];
 $scripts = ['vendor/leaflet/leaflet.js', 'js/map.js'];
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="<?= asset('vendor/leaflet/leaflet.css') ?>">
-
 <article class="wrap section detail">
     <div class="detail-main">
         <img class="detail-photo" src="<?= campaign_image($campaign) ?>" alt="صورة الحملة">

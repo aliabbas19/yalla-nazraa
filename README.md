@@ -8,7 +8,7 @@ An Arabic website for tree-planting campaigns. Volunteers start or join a campai
 
 - **Campaigns:** create one with a photo, a date and a spot on the map, join or leave one, and search by city or word
 - **Volunteering:** pick a city and see its upcoming campaigns
-- **Tree donations:** choose a city, a type of tree and a nursery. The site records the donation and takes no payment. The nurseries are sample data.
+- **Tree donations:** choose a city, a type of tree and a nursery. The site records the donation and takes no payment. The nurseries are sample data; add real ones to the `nurseries` and `nursery_trees` tables.
 - **Community:** post a photo, comment, and like a post with "water drops". Members get 10 drops a day, and a like moves 10 drops to the owner of the post.
 - **Map:** every upcoming campaign on a map of Iraq. Streets come from OpenStreetMap, and without internet the map still shows the governorates.
 - Accounts with a profile photo, live counters on the home page, a light and a dark mode, and a layout for phones

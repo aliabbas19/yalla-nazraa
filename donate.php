@@ -28,6 +28,12 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="photo-form" style="background-image: url('<?= asset('img/bg/donate.jpg') ?>')">
+    <?php if (!$nursery_cities): ?>
+    <div class="glass form">
+        <h1>تبرّع بشجرة</h1>
+        <p>لا توجد مشاتل مضافة حتى الآن. ستظهر هنا عند إضافتها.</p>
+    </div>
+    <?php else: ?>
     <form class="glass form" action="donate.php#results">
         <h1>تبرّع بشجرة</h1>
         <p>اختر المدينة ونوع الشجرة لتظهر لك المشاتل التي توفّرها.</p>
@@ -47,6 +53,7 @@ require __DIR__ . '/includes/header.php';
         </label>
         <button class="btn btn-primary btn-big">عرض المشاتل</button>
     </form>
+    <?php endif; ?>
 </section>
 
 <?php if ($searched): ?>

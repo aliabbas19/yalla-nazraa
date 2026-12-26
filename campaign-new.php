@@ -5,11 +5,10 @@ $user = require_login();
 
 $title = 'إنشاء حملة';
 $page = 'campaigns';
+$styles = ['vendor/leaflet/leaflet.css'];
 $scripts = ['vendor/leaflet/leaflet.js', 'js/map.js'];
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="<?= asset('vendor/leaflet/leaflet.css') ?>">
-
 <section class="wrap section narrow">
     <h1>إنشاء حملة</h1>
     <p class="soft">تظهر حملتك مباشرة بعد النشر في صفحة الحملات وعلى الخريطة.</p>

@@ -468,7 +468,7 @@ details .field { margin-bottom: 14px; }
 .map .leaflet-control-attribution { direction: ltr; font-size: .7rem; line-height: 1.6; }
 .map .leaflet-popup-content-wrapper, .map .leaflet-popup-tip { background: var(--paper); color: var(--ink); }
 .map .leaflet-popup-content { direction: rtl; text-align: right; line-height: 1.6; margin: 14px 18px; }
-.map .leaflet-popup-close-button { right: auto; left: 2px; }
+.map a.leaflet-popup-close-button { right: auto; left: 2px; }
 .map .leaflet-popup-content b { display: block; font-size: 1.08rem; }
 .map .leaflet-popup-content a { font-weight: 600; color: var(--leaf-text); }
 .governorate { fill: #e6efda; fill-opacity: 1; stroke: #a5bd8c; stroke-width: 1.2; }

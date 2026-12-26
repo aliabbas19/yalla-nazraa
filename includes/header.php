@@ -3,6 +3,7 @@
  * أعلى كل صفحة. تحدد الصفحة قبل تضمينه:
  *   $title  عنوان الصفحة
  *   $page   اسم القسم، لتمييزه في القائمة (اختياري)
+ *   $styles و $scripts  ملفات إضافية تحتاجها الصفحة (اختياري)
  */
 $user = current_user();
 $messages = take_flashes();
@@ -23,6 +24,9 @@ $menu = [
     <meta name="csrf-token" content="<?= csrf_token() ?>">
     <title><?= e($title === config('site_name') ? $title : $title . ' | ' . config('site_name')) ?></title>
     <link rel="icon" href="<?= asset('img/favicon.png') ?>">
+    <?php foreach ($styles ?? [] as $style): ?>
+        <link rel="stylesheet" href="<?= asset($style) ?>">
+    <?php endforeach; ?>
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
     <script>
         // قبل رسم الصفحة، حتى لا يومض اللون الفاتح لمن اختار الوضع الداكن
