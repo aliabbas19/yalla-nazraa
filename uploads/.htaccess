@@ -1,0 +1,6 @@
+# Only photos saved by the site can be opened here. Nothing in this folder is ever run as code.
+Options -Indexes
+Require all denied
+<FilesMatch "^[a-f0-9]{24}\.(jpg|png|webp|gif)$">
+    Require all granted
+</FilesMatch>

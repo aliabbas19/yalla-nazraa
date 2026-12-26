@@ -1,175 +1,107 @@
 <?php
-session_start();
-require_once 'db.php';
+/* حساب المستخدم: أرقامه، حملاته، تبرعاته، وتعديل بياناته */
+require __DIR__ . '/includes/bootstrap.php';
+$user = require_login();
 
-// إذا لم يكن المستخدم مسجل دخول، يحوّله إلى صفحة تسجيل الدخول
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit;
-}
+$stats = row(
+    'SELECT (SELECT COALESCE(SUM(quantity), 0) FROM donations WHERE user_id = ?) AS trees,
+            (SELECT COUNT(*) FROM volunteers WHERE user_id = ?) AS campaigns,
+            (SELECT COUNT(*) FROM posts WHERE user_id = ?) AS posts',
+    [$user['id'], $user['id'], $user['id']]
+);
+$campaigns = find_campaigns('c.id IN (SELECT campaign_id FROM volunteers WHERE user_id = ?) OR c.user_id = ?', [$user['id'], $user['id']]);
+$donations = rows(
+    'SELECT d.*, n.name, n.city FROM donations d
+     JOIN nurseries n ON n.id = d.nursery_id
+     WHERE d.user_id = ? ORDER BY d.donated_at DESC, d.id DESC',
+    [$user['id']]
+);
 
-// جلب بيانات المستخدم من قاعدة البيانات
-$user_id = $_SESSION['user_id'];
-$stmt = $conn->prepare("SELECT * FROM users WHERE id = ?");
-$stmt->execute([$user_id]);
-$user = $stmt->fetch();
+$title = 'حسابي';
+$page = 'profile';
+require __DIR__ . '/includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="ar">
-<head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>يلا نزرع</title>
-    <link rel="stylesheet" href="css/style.css"> <!-- Link to the CSS file -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=nature_people" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=nature_people" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Allan:wght@400;700&family=Charmonman:wght@400;700&family=Fuggles&family=Pacifico&display=swap" rel="stylesheet">
- 
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link id="theme-style" rel="stylesheet" href="css/light.css"> <!-- Default to light mode -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Allan:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Charmonman:wght@400;700&family=Fuggles&family=Lalezar&family=Pacifico&display=swap" rel="stylesheet">
-
-</head>
-
-<body> 
-
-<header class="headerr" dir='rtl' lang='ar'>
-    <div class="logo-and-name">
-        <div class="logo">
-            <a href="homepage.php"><img src="photos/trees.png" alt="يلا نزرع Logo"></a>
-        </div>
-        <div>
-            <a href="homepage.php" class="site-name">يلا نزرع</a>
-        </div>
+<section class="page-head profile-head" style="background-image: url('<?= asset('img/bg/profile.jpg') ?>')">
+    <div class="wrap">
+        <?= avatar($user, 'big') ?>
+        <h1><?= e($user['full_name']) ?></h1>
+        <p><?= e($user['city']) ?></p>
+        <ul class="my-stats">
+            <li><b><?= (int) $stats['trees'] ?></b> عدد الأشجار</li>
+            <li><b><?= (int) $stats['campaigns'] ?></b> الحملات</li>
+            <li><b><?= (int) $stats['posts'] ?></b> الصور</li>
+            <li><b><?= (int) $user['water_drops'] ?></b> قطرات الماء</li>
+        </ul>
+        <a class="btn btn-primary" href="#edit"><?= icon('edit') ?> تحديث الملف الشخصي</a>
     </div>
+</section>
 
-    <div class="bar">
-        <nav class="navbar">
-            <ul class="nav-list">
-                <li class="nav-item">
-                    <a href="#">مُساهمة المجتمع</a>
-                    <ul class="dropdown">
-                        <li><a href="donations.php">التّبرعات</a></li>
-                        <li><a href="volunteers.php">التّطوّع</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#">المُجتمع</a>
-                    <ul class="dropdown">
-                        <li><a href="game.php">اللّعبة</a></li>
-                        <li><a href="#about-us">مَن نحن !؟</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#">حملات التّشجير</a>
-                    <ul class="dropdown">
-                        <li><a href="mapy.html">الخريطة</a></li>
-                        <li><a href="currentcampaign.php">الحملات الحاليّة</a></li>
-                    </ul>
-                </li>
+<section class="wrap section">
+    <h2>حملاتي</h2>
+    <?php if ($campaigns): ?>
+        <div class="grid">
+            <?php foreach ($campaigns as $campaign) campaign_card($campaign); ?>
+        </div>
+    <?php else: ?>
+        <?php empty_state('sprout', 'لم تسجّل في أي حملة بعد.', 'volunteer.php', 'ابحث عن حملة'); ?>
+    <?php endif; ?>
+</section>
+
+<section class="wrap section two">
+    <div>
+        <h2>تبرعاتي</h2>
+        <?php if ($donations): ?>
+            <ul class="card ledger">
+                <?php foreach ($donations as $donation): ?>
+                    <li>
+                        <b><?= trees_label((int) $donation['quantity']) ?>، <?= e($donation['tree_type']) ?></b>
+                        <span><?= e($donation['name']) ?></span>
+                        <time><?= format_date($donation['donated_at']) ?></time>
+                    </li>
+                <?php endforeach; ?>
             </ul>
-        </nav>
-    </div>
-
-    <div class="auth-buttons">
-        <div class="search-container">
-            <input type="text" class="search-box" placeholder="ابحث هنا...">
-            <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </div>
-
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <form method="POST" action="logout.php">
-                <button class="sign-up-button-bar" type="submit">تسجيل الخروج</button>
-            </form>
         <?php else: ?>
-            <a href="login.php"><button class="sign-up-button-bar">تسجيل الدخول</button></a>
+            <?php empty_state('tree', 'لم تتبرع بأشجار بعد.', 'donate.php', 'تبرّع بشجرة'); ?>
         <?php endif; ?>
     </div>
 
-    <div class="stting-icon" id="setting-icon">
-        <i class="fa-solid fa-ellipsis-vertical setting-icon" style="color: black; font-size: 44px;"></i>
-    </div>
-</header>
-
-<div id="sidebar" class="sidebar" dir='rtl' lang='ar'>
-    <ul>
-        <div class="useraccount">
-            <i class="fa-solid fa-user-gear" style="color: black; font-size: 24px; cursor: pointer;">
-                <a href="profile.php" class="ps">الحساب</a>
-            </i>
-        </div>
-        <hr>
-        <li><a href="#">الإشعارات</a></li>
-    </ul>
-
-    <div class="mode-icons">
-        <i id="dark-mode-icon" class="fa-regular fa-moon" style="color: black; font-size: 24px; cursor: pointer;" title="الوضع الليلي"></i>
-        <i id="light-mode-icon" class="fa-solid fa-sun-plant-wilt" style="color: black; font-size: 24px; cursor: pointer; display: none;" title="الوضع الفاتح"></i>
-    </div>
-</div>
-
-<section class="profile-section">
-    <div class="profile-container">
-
-        <div class="im-name">
-            <div class="avatar-upload">
-                <div class="avatar-preview">
-                    <div id="imagePreview">
-                        <?php if ($user['avatar_path']): ?>
-                            <img src="<?= htmlspecialchars($user['avatar_path']) ?>" alt="الصورة الشخصية" style="width: 170px; height: 170px; border-radius: 20%;">
-                        <?php else: ?>
-                            <img src="photos/default-avatar.png" alt="الصورة الافتراضية" style="width: 100px; height: 100px; border-radius: 50%;">
-                        <?php endif; ?>
-                    </div>
-                </div>
+    <div id="edit">
+        <h2>تعديل البيانات</h2>
+        <form class="card form" action="actions/profile-update.php" method="post" enctype="multipart/form-data">
+            <?= csrf_field() ?>
+            <label class="field">
+                <span>الاسم الكامل</span>
+                <input name="full_name" required minlength="3" maxlength="100" autocomplete="name" value="<?= e($user['full_name']) ?>">
+            </label>
+            <div class="field-row">
+                <label class="field">
+                    <span>المدينة</span>
+                    <select name="city" required><?php options(array_keys(cities()), $user['city']); ?></select>
+                </label>
+                <label class="field">
+                    <span>رقم الهاتف <small>(اختياري)</small></span>
+                    <input type="tel" name="phone" maxlength="20" autocomplete="tel" dir="ltr" value="<?= e($user['phone']) ?>">
+                </label>
             </div>
-
-            <div class="profile-name"><?= htmlspecialchars($user['full_name']) ?></div>
-        </div>
-
-        <div class="profile-stats" dir='rtl' lang='ar'>
-            <div class="profile-stats-value"><div>عدد الأشجار:</div><div>4</div></div>
-            <div class="profile-stats-value"><div>المتابعون:</div><div>44</div></div>
-            <div class="profile-stats-value"><div>يتابع:</div><div>77</div></div>
-        </div>
-
-        <button class="update-profile-button">تحديث الملف الشخصي</button>
+            <div class="field">
+                <span>الصورة الشخصية</span>
+                <?php photo_picker('avatar', false, 'اختر صورة جديدة'); ?>
+            </div>
+            <details>
+                <summary>تغيير كلمة المرور</summary>
+                <label class="field">
+                    <span>كلمة المرور الحالية</span>
+                    <input type="password" name="current_password" autocomplete="current-password">
+                </label>
+                <label class="field">
+                    <span>كلمة المرور الجديدة <small>(8 أحرف أو أكثر)</small></span>
+                    <input type="password" name="password" minlength="8" autocomplete="new-password">
+                </label>
+            </details>
+            <button class="btn btn-primary">حفظ التعديلات</button>
+        </form>
     </div>
 </section>
 
-<section class="about-us-section" id="about-us" dir="rtl" lang="ar">
-    <h2>عنّا</h2>
-    <div class="about-content">
-        <div class="about-item"><h3>مهمّتنا</h3><p>مهمتنا هي جعل العالم مكانًا أكثر اخضرارًا من خلال الممارسات المستدامة والمشاركة المجتمعية.</p></div>
-        <div class="about-item"><h3>تعرّف أكثر على فريقنا</h3><p>فريقنا ملتزم بتعزيز المبادرات الخضراء وتشجيع المشاركة المجتمعية.</p></div>
-        <div class="about-item"><h3>ابقَ على اطلاع بأخبارنا</h3><p>اتصل بنا لأي استفسارات أو للبقاء على اطلاع بأحدث أخبارنا.</p></div>
-        <div class="about-item">
-            <h3>تابعنا عبر وسائل التواصل الاجتماعي</h3>
-            <ul>
-                <li><a href="https://www.facebook.com" target="_blank">فيسبوك</a></li>
-                <li><a href="https://twitter.com" target="_blank">تويتر</a></li>
-                <li><a href="https://www.linkedin.com" target="_blank">لينكد إن</a></li>
-                <li><a href="https://www.instagram.com" target="_blank">إنستغرام</a></li>
-            </ul>
-        </div>
-        <div class="about-item"><h3>الدمج</h3><ul><li><a href="#">المنتج</a></li><li><a href="#">التطوّع</a></li><li><a href="#">التسعير</a></li></ul></div>
-        <div class="about-item"><h3>الشؤون القانونية</h3><ul><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الخدمة</a></li></ul></div>
-    </div>
-</section>
-
-<script src="js/scriptdarklightmode.js"></script>
-<script src="js/scriptsidebar.js"></script>
-<footer><p>&copy; CopyRight</p></footer>
-
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

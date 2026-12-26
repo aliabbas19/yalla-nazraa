@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>يلا نزرع: طريقة التشغيل</title>
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        main { width: min(780px, 100% - 40px); margin: 0 auto; padding-bottom: 60px; }
+        main h2 { margin-top: 52px; }
+        code { direction: ltr; unicode-bidi: isolate; padding: 1px 8px; border-radius: 6px; background: #e4ecd9; font: 600 .92em Consolas, Menlo, monospace; }
+        .card { padding: 6px 22px; }
+        div.card > * + * { border-top: 1px solid var(--line); }
+        ol + p, ul + p { margin-top: 24px; }
+        dl { display: grid; grid-template-columns: max-content 1fr; margin: 0; }
+        dt, dd { margin: 0; padding-block: 11px; }
+        dd { padding-inline-start: 22px; }
+        dl > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+        details p, details ul { padding-bottom: 14px; }
+        main ul { padding-inline-start: 1.2em; list-style: disc; }
+        main li { margin-bottom: 6px; }
+        @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { padding: 0 0 12px; } dl > dd { border-top: 0 !important; } dt { padding-bottom: 0; } }
+    </style>
+</head>
+<body>
+<header class="page-head" style="background-image: url('assets/img/bg/hero.jpg')">
+    <div style="width: min(780px, 100% - 40px); margin-inline: auto">
+        <h1>يلا نزرع</h1>
+        <p>موقع لحملات التشجير: حملات تطوّع، تبرع بالأشجار من المشاتل، ومجتمع لمشاركة الصور. مكتوب بلغة PHP وقاعدة بيانات MySQL.</p>
+    </div>
+</header>
+
+<main>
+    <h2>التشغيل على ويندوز</h2>
+    <ol class="steps" style="list-style: none; padding: 0">
+        <li>
+            <h3>ثبّت XAMPP</h3>
+            <p>من موقعه <a href="https://www.apachefriends.org" dir="ltr">apachefriends.org</a> وبالإعدادات الافتراضية. إذا كان مثبتاً عندك فانتقل إلى الخطوة الثانية.</p>
+        </li>
+        <li>
+            <h3>فك ضغط المجلد</h3>
+            <p>اضغط على ملف ZIP بالزر الأيمن واختر <code>Extract All</code>. لا تشغّل الموقع من داخل الملف المضغوط.</p>
+        </li>
+        <li>
+            <h3>اضغط مرتين على <code>start.bat</code></h3>
+            <p>تفتح نافذة سوداء، ثم يفتح الموقع في المتصفح وحده. اترك النافذة مفتوحة ما دمت تستخدم الموقع، وأغلقها عندما تنتهي.</p>
+        </li>
+    </ol>
+    <p>ينشئ الموقع قاعدة البيانات بنفسه عند أول تشغيل، فلا تحتاج إلى phpMyAdmin ولا إلى استيراد أي ملف.</p>
+
+    <h2>حساب جاهز للتجربة</h2>
+    <dl class="card">
+        <dt>البريد</dt><dd><code>demo@example.com</code></dd>
+        <dt>كلمة المرور</dt><dd><code>demo1234</code></dd>
+    </dl>
+    <p style="margin-top: 14px">ويمكنك أن تنشئ حساباً جديداً باسمك من زر «حساب جديد».</p>
+
+    <h2>طرق أخرى للتشغيل</h2>
+    <h3>داخل XAMPP مباشرة</h3>
+    <p>انسخ المجلد إلى <code>C:\xampp\htdocs</code>، ثم شغّل Apache و MySQL من XAMPP Control Panel، وافتح <code>http://localhost/yalla-nazraa/</code></p>
+    <h3>على ماك أو لينكس</h3>
+    <p>شغّل MySQL من XAMPP، ثم افتح Terminal داخل المجلد واكتب <code>sh start.sh</code></p>
+
+    <h2>إذا واجهتك مشكلة</h2>
+    <div class="card">
+        <details>
+            <summary>ظهرت رسالة Windows protected your PC</summary>
+            <p>تظهر مع أي ملف تشغيل جاء من الإنترنت. اضغط <code>More info</code> ثم <code>Run anyway</code>. وإذا منعه ويندوز نهائياً فاستخدم طريقة <code>htdocs</code> الموضحة أعلاه.</p>
+        </details>
+        <details>
+            <summary>النافذة السوداء تقول XAMPP is not installed وهو مثبت</summary>
+            <p>غالباً ثبّته في مكان غير <code>C:\xampp</code>. انقل مجلد الموقع إلى داخل مجلد <code>htdocs</code> التابع له، ثم شغّل <code>start.bat</code> من هناك.</p>
+        </details>
+        <details>
+            <summary>صفحة تقول إن قاعدة البيانات غير شغّالة</summary>
+            <p>افتح XAMPP Control Panel واضغط <code>Start</code> بجانب MySQL، ثم أعد المحاولة. إذا توقف MySQL مباشرة فغالباً هناك نسخة أخرى منه تعمل على الجهاز وتستخدم نفس المنفذ 3306. أوقفها من <code>services.msc</code>، أو اكتب كلمة مرورها في <code>config.php</code> ليستخدمها الموقع.</p>
+        </details>
+        <details>
+            <summary>الخريطة تظهر من غير شوارع</summary>
+            <p>الشوارع تأتي من الإنترنت. من غير اتصال تظهر حدود المحافظات ومواقع الحملات فقط.</p>
+        </details>
+        <details>
+            <summary>أريد أن أبدأ من جديد ببيانات نظيفة</summary>
+            <p>احذف قاعدة البيانات <code>yalla_nazraa</code> من phpMyAdmin، ثم افتح الموقع فينشئها من جديد. وإذا لا تريد البيانات التجريبية فاجعل <code>demo_data</code> في <code>config.php</code> يساوي <code>false</code> قبل ذلك.</p>
+        </details>
+    </div>
+
+    <h2>أين أعدّل؟</h2>
+    <dl class="card">
+        <dt><code>config.php</code></dt><dd>اسم الموقع، نص أسفل الصفحات، وإعدادات قاعدة البيانات</dd>
+        <dt><code>assets/css/style.css</code></dt><dd>الألوان والخطوط، في أول الملف</dd>
+        <dt><code>assets/img/</code></dt><dd>الشعار وصور الموقع</dd>
+        <dt><code>includes/lists.php</code></dt><dd>المدن، أنواع الأشجار، وعدد قطرات الماء</dd>
+        <dt><code>index.php</code> وأخواته</dt><dd>كل صفحة في ملف باسمها</dd>
+        <dt><code>actions/</code></dt><dd>ما يحدث عند إرسال النماذج: دخول، نشر، تبرع، حذف</dd>
+        <dt><code>includes/</code></dt><dd>الكود المشترك بين الصفحات</dd>
+        <dt><code>database/</code></dt><dd>الجداول والبيانات التجريبية، وتُستخدم عند إنشاء القاعدة فقط</dd>
+        <dt><code>uploads/</code></dt><dd>الصور التي يرفعها المستخدمون</dd>
+    </dl>
+
+    <h2>قبل نشره على الإنترنت</h2>
+    <ul>
+        <li>اجعل <code>demo_data</code> يساوي <code>false</code>، لأن كلمة مرور الحسابات التجريبية معروفة.</li>
+        <li>اكتب بيانات قاعدة البيانات التي تعطيك إياها الاستضافة في <code>config.php</code>.</li>
+        <li>فعّل إضافة <code>gd</code> في PHP، فهي تصغّر الصور المرفوعة وتحذف منها موقع التصوير.</li>
+        <li>شغّل الموقع على <code>https</code>.</li>
+        <li>الصور الموجودة للتجربة. استبدلها بصور تملك حق نشرها.</li>
+    </ul>
+    <p class="soft">مكتبة الخريطة والخطوط والأيقونات مفتوحة المصدر، ورخصها في <code>assets/THIRD-PARTY-LICENSES.txt</code>. اترك هذا الملف مكانه.</p>
+</main>
+</body>
+</html>

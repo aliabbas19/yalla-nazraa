@@ -1,0 +1,3 @@
+# Photos uploaded by visitors
+/uploads/*
+!/uploads/.htaccess

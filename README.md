@@ -6,34 +6,56 @@ An Arabic website for tree-planting campaigns. Volunteers start or join a campai
 
 ## What it does
 
-- **Campaigns:** create one with a photo, a description, a city and an area, or join one that is already running
-- **Volunteering:** pick a city and see its campaigns
+- **Campaigns:** create one with a photo, a date and a spot on the map, join or leave one, and search by city or word
+- **Volunteering:** pick a city and see its upcoming campaigns
 - **Tree donations:** choose a city, a type of tree and a nursery. The site records the donation and takes no payment. The nurseries are sample data.
 - **Community:** post a photo, comment, and like a post with "water drops". Members get 10 drops a day, and a like moves 10 drops to the owner of the post.
-- **Map:** a Google Maps page for Karbala with two sample points, not yet connected to the campaigns
-- Accounts with a profile photo, live counters on the home page, and a light and a dark mode
+- **Map:** every upcoming campaign on a map of Iraq. Streets come from OpenStreetMap, and without internet the map still shows the governorates.
+- Accounts with a profile photo, live counters on the home page, a light and a dark mode, and a layout for phones
 
 ## Run it
 
-You need PHP 8 and MySQL or MariaDB. XAMPP includes both.
+You need PHP 7.4 or newer and MySQL or MariaDB. XAMPP includes both.
+
+**Windows:** install [XAMPP](https://www.apachefriends.org), download the project and double-click `start.bat`. It starts MySQL if needed and opens the site in the browser.
+
+**Mac and Linux:** start MySQL, then:
 
 ```bash
-git clone https://github.com/aliabbas19/afforestaion.git Atheer7
-mysql -u root -e "CREATE DATABASE yalla_plant CHARACTER SET utf8mb4"
-mysql -u root yalla_plant < Atheer7/yalla_plant.sql
-php -S localhost:8000
+sh start.sh
 ```
 
-Then open http://localhost:8000/Atheer7/homepage.php and create an account.
+**With Apache:** put the folder in `htdocs` and open it from `http://localhost/`. Any folder name works.
 
-- Keep the folder name `Atheer7`. The styles load their pictures and font from that path.
-- The database settings are in `db.php`. The default is user `root` with no password, as in XAMPP.
-- The map needs your own Google Maps key in `mapy.html`.
+The site creates its own database on the first visit, with sample campaigns and a demo account: `demo@example.com` / `demo1234`. The database settings are in `config.php`; the default is user `root` with no password, as in XAMPP.
+
+`README.html` is the same guide in Arabic, with fixes for common problems.
+
+## Folders
+
+| Path | What is in it |
+| --- | --- |
+| `*.php` | One file per page |
+| `actions/` | What happens when a form is sent |
+| `includes/` | Shared code: database, login, uploads, layout |
+| `database/` | Tables and sample data |
+| `assets/` | Styles, scripts, fonts, pictures, map |
+| `uploads/` | Photos from users |
+
+## Make a copy to send
+
+```bash
+git archive --format=zip --prefix=yalla-nazraa/ -o yalla-nazraa.zip HEAD
+```
+
+The ZIP leaves out this file, `docs/` and the git settings.
 
 ## Before you host it
 
-This is a learning project. Uploaded files are not checked on the server, so add that check before you put it online.
+Set `demo_data` to `false` in `config.php`, use a database password, turn on the PHP `gd` extension so photos are resized and lose their hidden location data, and serve the site over https.
 
 ## Credits
 
 Built by [iuuil](https://github.com/iuuil) and [Ali Abbas](https://github.com/aliabbas19). This repository is a fork of [iuuil/afforestaion](https://github.com/iuuil/afforestaion).
+
+Libraries and fonts are listed in `assets/THIRD-PARTY-LICENSES.txt`.

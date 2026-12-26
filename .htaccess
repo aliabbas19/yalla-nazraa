@@ -1,0 +1,8 @@
+# Apache settings. They work by themselves when this folder is inside htdocs.
+Options -Indexes
+DirectoryIndex index.php
+
+# Files the browser should never open
+<FilesMatch "^(\..*|config\.php|start\..*)$">
+    Require all denied
+</FilesMatch>
