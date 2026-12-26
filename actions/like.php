@@ -16,6 +16,9 @@ if ((int) $post['user_id'] === (int) $user['id']) {
 // الخطوات الثلاث تتم معاً أو لا تتم أبداً
 db()->beginTransaction();
 
+// نحجز الحسابين بنفس الترتيب دائماً، حتى لا يتعطل إعجابان متبادلان في نفس اللحظة
+rows('SELECT id FROM users WHERE id IN (?, ?) ORDER BY id FOR UPDATE', [$user['id'], $post['user_id']]);
+
 $is_new = query('INSERT IGNORE INTO likes (post_id, user_id) VALUES (?, ?)', [$post['id'], $user['id']])->rowCount();
 if (!$is_new) {
     db()->rollBack();
