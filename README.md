@@ -51,7 +51,7 @@ The site creates its own database on the first visit, with sample campaigns and 
 ## Make a copy to send
 
 ```bash
-git archive --format=zip --prefix=yalla-nazraa/ -o yalla-nazraa.zip "HEAD^{tree}"
+git archive --format=zip --prefix=yalla-nazraa/ -o yalla-nazraa.zip "HEAD^{tree}" . ":!README.md" ":!docs"
 ```
 
 The ZIP leaves out this file, `docs/` and the git settings.

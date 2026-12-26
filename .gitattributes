@@ -2,8 +2,6 @@
 *.bat text eol=crlf
 *.sh  text eol=lf
 
-# Not included in the release folder (git archive)
+# Not included when the project is downloaded as a ZIP
 /.gitattributes export-ignore
 /.gitignore     export-ignore
-/README.md      export-ignore
-/docs           export-ignore
