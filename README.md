@@ -8,7 +8,7 @@ An Arabic website for tree-planting campaigns. Volunteers start or join a campai
 
 - **[Ali Abbas](https://github.com/aliabbas19)** (علي عباس)
 - **[Kawthar Qasim](https://github.com/iuuil)** (كوثر قاسم)
-- **Mohammed Alaa** (محمد علاء)
+- **[Mohammed Alaa](https://github.com/M7mDAJ)** (محمد علاء)
 
 ## What it does
 
