@@ -33,12 +33,13 @@ echo "\n  Yalla Nazraa\n\n";
 
 $is_mysql_on = is_open($config['db_host'], (int) $config['db_port']);
 
-// في XAMPP نشغّل MySQL بأنفسنا إذا كان متوقفاً، بنفس الأمر الموجود في ملفه mysql_start.bat
+// في XAMPP نشغّل MySQL بأنفسنا إذا كان متوقفاً، بنفس الأمر الموجود في ملفه mysql_start.bat.
+// ونجعله يستقبل الاتصال من هذا الجهاز فقط، حتى لا يسأل جدار الحماية في ويندوز عن السماح له.
 $xampp = dirname($php, 2);
 $mysql = $xampp . '\mysql\bin\mysqld.exe';
 if (!$is_mysql_on && $is_windows && is_file($mysql)) {
     echo '  Starting MySQL ';
-    run_in_background("start \"MySQL\" /MIN /D \"$xampp\" \"$mysql\" --defaults-file=mysql\\bin\\my.ini --standalone");
+    run_in_background("start \"MySQL\" /MIN /D \"$xampp\" \"$mysql\" --defaults-file=mysql\\bin\\my.ini --standalone --bind-address=127.0.0.1");
     for ($try = 0; $try < 40 && !$is_mysql_on; $try++) {
         echo '.';
         usleep(500000);
@@ -52,7 +53,7 @@ if (!$is_mysql_on) {
 
 // ---------------------------------------------------------------- 2. إعدادات PHP
 
-$options = ['upload_max_filesize=12M', 'post_max_size=16M'];
+$options = ['upload_max_filesize=12M', 'post_max_size=16M', 'output_buffering=4096'];
 
 // إضافات موجودة مع PHP لكنها غير مفعّلة، مثل gd التي تصغّر الصور
 foreach (['pdo_mysql', 'mbstring', 'gd', 'gd2', 'exif'] as $extension) {
