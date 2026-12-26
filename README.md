@@ -4,6 +4,12 @@ An Arabic website for tree-planting campaigns. Volunteers start or join a campai
 
 ![Home page](docs/home.jpg)
 
+## Team (فريق العمل)
+
+- **[Ali Abbas](https://github.com/aliabbas19)** (علي عباس)
+- **[Kawthar Qasim](https://github.com/iuuil)** (كوثر قاسم)
+- **Mohammed Alaa** (محمد علاء)
+
 ## What it does
 
 - **Campaigns:** create one with a photo, a date and a spot on the map, join or leave one, and search by city or word
@@ -56,6 +62,6 @@ Set `demo_data` to `false` in `config.php`, use a database password, turn on the
 
 ## Credits
 
-Built by [iuuil](https://github.com/iuuil) and [Ali Abbas](https://github.com/aliabbas19). This repository is a fork of [iuuil/afforestaion](https://github.com/iuuil/afforestaion).
+The project started in Kawthar's repository, [iuuil/afforestaion](https://github.com/iuuil/afforestaion), and this one is a fork of it.
 
 Libraries and fonts are listed in `assets/THIRD-PARTY-LICENSES.txt`.
